@@ -1,0 +1,24 @@
+{
+  "manifest_version": 2,
+  "name": "Water Waste Tracker",
+  "version": "1.0",
+  "description": "Estimates the amount of water you have wasted by querying ChatGPT",
+  "permissions": [
+    "storage",
+    "*://*.chatgpt.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Water Waste Tracker"
+  }
+}
