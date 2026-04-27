@@ -1,12 +1,8 @@
-const RATE = 19.80517
-
 browser.runtime.onMessage.addListener((message) => {
   if (message.type === "query_sent") {
-    browser.storage.local.get({ total: 0}).then((data) => {
-      const today = new Date().toDateString();
-
+    browser.storage.local.get({ queryCount: 0 }).then((data) => {
       browser.storage.local.set({
-        total: data.total + RATE
+        queryCount: data.queryCount + 1
       });
     });
   }
